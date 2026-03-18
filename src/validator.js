@@ -6,8 +6,9 @@ class Validator {
     constructor() {}
 
     validateName(name) {
-        //todo реализовать validateName полностью
-        return true;
+        //todo реализовать проверку символов и длины
+        const isProvided = name !== undefined && name !== null;
+        return isProvided;
     }
 }
 
