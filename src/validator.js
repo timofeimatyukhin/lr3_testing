@@ -25,7 +25,7 @@ class Validator {
      * @returns {boolean}
      */
     validateEmail(email) {
-        if (typeof email !== 'string') return false;
+        if (typeof email !== 'string' || email.trim() === '') return false;
         return email.includes('@');
     }
 }
