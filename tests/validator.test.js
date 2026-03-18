@@ -34,3 +34,8 @@ test('validateEmail_WithoutAt_ReturnsFalse', () => {
     const validator = new Validator();
     expect(validator.validateEmail('userexample.com')).toBe(false);
 });
+
+test('validateEmail_WithoutDomain_ReturnsFalse', () => {
+    const validator = new Validator();
+    expect(validator.validateEmail('user@')).toBe(false);
+});
