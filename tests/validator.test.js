@@ -29,3 +29,8 @@ test('validateEmail_ValidEmail_ReturnsTrue', () => {
     const validator = new Validator();
     expect(validator.validateEmail('user@example.com')).toBe(true);
 });
+
+test('validateEmail_WithoutAt_ReturnsFalse', () => {
+    const validator = new Validator();
+    expect(validator.validateEmail('userexample.com')).toBe(false);
+});
