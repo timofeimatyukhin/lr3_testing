@@ -26,7 +26,9 @@ class Validator {
      */
     validateEmail(email) {
         if (typeof email !== 'string' || email.trim() === '') return false;
-        return email.includes('@');
+        const parts = email.split('@');
+        if (parts.length !== 2) return false;
+        return parts[1].length > 0;
     }
 }
 
