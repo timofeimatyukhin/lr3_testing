@@ -24,3 +24,8 @@ test('validateName_SingleChar_ReturnsFalse', () => {
     const validator = new Validator();
     expect(validator.validateName('A')).toBe(false);
 });
+
+test('validateEmail_ValidEmail_ReturnsTrue', () => {
+    const validator = new Validator();
+    expect(validator.validateEmail('user@example.com')).toBe(true);
+});
