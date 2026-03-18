@@ -40,6 +40,11 @@ class Validator {
         if (typeof phone !== 'string' || phone.trim() === '') return false;
         return /^\+\d{11}$/.test(phone);
     }
+
+    validateAge(age) {
+        //todo реализовать validateAge полностью
+        return true;
+    }
 }
 
 if (typeof module !== 'undefined') module.exports = Validator;
