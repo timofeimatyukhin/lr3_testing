@@ -14,3 +14,8 @@ test('validateName_EmptyString_ReturnsFalse', () => {
     const validator = new Validator();
     expect(validator.validateName('')).toBe(false);
 });
+
+test('validateName_Digits_ReturnsFalse', () => {
+    const validator = new Validator();
+    expect(validator.validateName('12345')).toBe(false);
+});
