@@ -6,8 +6,9 @@ class Validator {
     constructor() {}
 
     validateName(name) {
-        //todo реализовать проверку символов и длины
+        //todo реализовать проверку длины
         if (typeof name !== 'string' || name.trim() === '') return false;
+        if (/\d/.test(name)) return false;
         return true;
     }
 }
