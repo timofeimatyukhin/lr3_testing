@@ -20,15 +20,14 @@ class Validator {
 
     /**
      * Проверяет адрес электронной почты.
-     * //todo реализовать полный regex с проверкой домена
+     * Формат: локальная-часть@домен, домен должен содержать точку.
+     * //todo уточнить допустимые спецсимволы в локальной части (RFC 5321)
      * @param {string} email
      * @returns {boolean}
      */
     validateEmail(email) {
         if (typeof email !== 'string' || email.trim() === '') return false;
-        const parts = email.split('@');
-        if (parts.length !== 2) return false;
-        return parts[1].length > 0;
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
 }
 
