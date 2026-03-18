@@ -5,6 +5,13 @@
 class Validator {
     constructor() {}
 
+    /**
+     * Проверяет имя пользователя.
+     * Допускаются только буквы (латиница и кириллица), минимум 2 символа.
+     * //todo добавить поддержку составных имён через дефис (Анна-Мария)
+     * @param {string} name
+     * @returns {boolean}
+     */
     validateName(name) {
         if (typeof name !== 'string' || name.trim() === '') return false;
         if (name.length < 2) return false;
