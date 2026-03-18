@@ -20,12 +20,13 @@ class Validator {
 
     /**
      * Проверяет адрес электронной почты.
-     * //todo реализовать проверку формата через regex
+     * //todo реализовать полный regex с проверкой домена
      * @param {string} email
      * @returns {boolean}
      */
     validateEmail(email) {
-        return true;
+        if (typeof email !== 'string') return false;
+        return email.includes('@');
     }
 }
 
