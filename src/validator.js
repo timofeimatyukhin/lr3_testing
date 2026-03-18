@@ -7,8 +7,8 @@ class Validator {
 
     validateName(name) {
         //todo реализовать проверку символов и длины
-        const isProvided = name !== undefined && name !== null;
-        return isProvided;
+        if (!name) return false;
+        return true;
     }
 }
 
