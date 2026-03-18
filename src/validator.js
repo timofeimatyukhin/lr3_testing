@@ -4,6 +4,11 @@
  */
 class Validator {
     constructor() {}
+
+    validateName(name) {
+        //todo реализовать validateName полностью
+        return true;
+    }
 }
 
 if (typeof module !== 'undefined') module.exports = Validator;
