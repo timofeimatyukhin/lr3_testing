@@ -30,8 +30,13 @@ class Validator {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
 
+    /**
+     * Проверяет номер телефона.
+     * //todo реализовать проверку формата и длины
+     * @param {string} phone
+     * @returns {boolean}
+     */
     validatePhone(phone) {
-        //todo реализовать validatePhone полностью
         return true;
     }
 }
