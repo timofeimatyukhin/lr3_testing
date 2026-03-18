@@ -44,3 +44,8 @@ test('validatePhone_ValidPhone_ReturnsTrue', () => {
     const validator = new Validator();
     expect(validator.validatePhone('+79001234567')).toBe(true);
 });
+
+test('validatePhone_TooShort_ReturnsFalse', () => {
+    const validator = new Validator();
+    expect(validator.validatePhone('+7900')).toBe(false);
+});
