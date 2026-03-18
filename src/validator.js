@@ -18,8 +18,13 @@ class Validator {
         return /^[a-zA-Zа-яА-ЯёЁ]+$/.test(name);
     }
 
+    /**
+     * Проверяет адрес электронной почты.
+     * //todo реализовать проверку формата через regex
+     * @param {string} email
+     * @returns {boolean}
+     */
     validateEmail(email) {
-        //todo реализовать validateEmail полностью
         return true;
     }
 }
