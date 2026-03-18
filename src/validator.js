@@ -32,12 +32,13 @@ class Validator {
 
     /**
      * Проверяет номер телефона.
-     * //todo реализовать проверку формата и длины
+     * //todo реализовать проверку формата через regex
      * @param {string} phone
      * @returns {boolean}
      */
     validatePhone(phone) {
-        return true;
+        if (typeof phone !== 'string') return false;
+        return phone.length >= 11;
     }
 }
 
