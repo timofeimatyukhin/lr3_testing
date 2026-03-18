@@ -17,6 +17,11 @@ class Validator {
         if (name.length < 2) return false;
         return /^[a-zA-Zа-яА-ЯёЁ]+$/.test(name);
     }
+
+    validateEmail(email) {
+        //todo реализовать validateEmail полностью
+        return true;
+    }
 }
 
 if (typeof module !== 'undefined') module.exports = Validator;
