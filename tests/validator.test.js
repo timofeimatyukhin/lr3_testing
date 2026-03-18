@@ -4,3 +4,8 @@ test('Validator_ClassCreation_ReturnsInstance', () => {
     const validator = new Validator();
     expect(validator).not.toBeNull();
 });
+
+test('validateName_ValidName_ReturnsTrue', () => {
+    const validator = new Validator();
+    expect(validator.validateName('Alice')).toBe(true);
+});
