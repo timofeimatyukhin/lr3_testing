@@ -9,3 +9,8 @@ test('validateName_ValidName_ReturnsTrue', () => {
     const validator = new Validator();
     expect(validator.validateName('Alice')).toBe(true);
 });
+
+test('validateName_EmptyString_ReturnsFalse', () => {
+    const validator = new Validator();
+    expect(validator.validateName('')).toBe(false);
+});
