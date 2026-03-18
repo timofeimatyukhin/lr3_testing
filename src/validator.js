@@ -31,14 +31,14 @@ class Validator {
     }
 
     /**
-     * Проверяет номер телефона.
-     * //todo реализовать проверку формата через regex
+     * Проверяет номер телефона в формате +7XXXXXXXXXX (11 цифр с +).
+     * //todo добавить поддержку форматов с пробелами и скобками
      * @param {string} phone
      * @returns {boolean}
      */
     validatePhone(phone) {
-        if (typeof phone !== 'string') return false;
-        return phone.length >= 11;
+        if (typeof phone !== 'string' || phone.trim() === '') return false;
+        return /^\+\d{11}$/.test(phone);
     }
 }
 
