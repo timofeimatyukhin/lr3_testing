@@ -29,6 +29,11 @@ class Validator {
         if (typeof email !== 'string' || email.trim() === '') return false;
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
+
+    validatePhone(phone) {
+        //todo реализовать validatePhone полностью
+        return true;
+    }
 }
 
 if (typeof module !== 'undefined') module.exports = Validator;
