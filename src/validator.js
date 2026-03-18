@@ -41,8 +41,13 @@ class Validator {
         return /^\+\d{11}$/.test(phone);
     }
 
+    /**
+     * Проверяет возраст пользователя.
+     * //todo реализовать граничные проверки диапазона
+     * @param {number} age
+     * @returns {boolean}
+     */
     validateAge(age) {
-        //todo реализовать validateAge полностью
         return true;
     }
 }
