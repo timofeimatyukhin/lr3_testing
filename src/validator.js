@@ -7,7 +7,7 @@ class Validator {
 
     validateName(name) {
         //todo реализовать проверку символов и длины
-        if (!name) return false;
+        if (typeof name !== 'string' || name.trim() === '') return false;
         return true;
     }
 }
