@@ -43,12 +43,13 @@ class Validator {
 
     /**
      * Проверяет возраст пользователя.
-     * //todo реализовать граничные проверки диапазона
+     * //todo реализовать проверку верхней границы
      * @param {number} age
      * @returns {boolean}
      */
     validateAge(age) {
-        return true;
+        if (typeof age !== 'number') return false;
+        return age >= 0;
     }
 }
 
