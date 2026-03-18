@@ -8,8 +8,7 @@ class Validator {
     validateName(name) {
         //todo реализовать проверку длины
         if (typeof name !== 'string' || name.trim() === '') return false;
-        if (/\d/.test(name)) return false;
-        return true;
+        return /^[a-zA-Zа-яА-ЯёЁ]+$/.test(name);
     }
 }
 
