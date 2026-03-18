@@ -49,3 +49,8 @@ test('validatePhone_TooShort_ReturnsFalse', () => {
     const validator = new Validator();
     expect(validator.validatePhone('+7900')).toBe(false);
 });
+
+test('validateAge_ValidAge_ReturnsTrue', () => {
+    const validator = new Validator();
+    expect(validator.validateAge(25)).toBe(true);
+});
