@@ -39,3 +39,8 @@ test('validateEmail_WithoutDomain_ReturnsFalse', () => {
     const validator = new Validator();
     expect(validator.validateEmail('user@')).toBe(false);
 });
+
+test('validatePhone_ValidPhone_ReturnsTrue', () => {
+    const validator = new Validator();
+    expect(validator.validatePhone('+79001234567')).toBe(true);
+});
