@@ -1,0 +1,11 @@
+{
+  "name": "data-validator",
+  "version": "1.0.0",
+  "description": "Data validator implemented with TDD methodology",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
