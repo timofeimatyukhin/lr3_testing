@@ -59,3 +59,8 @@ test('validateAge_NegativeAge_ReturnsFalse', () => {
     const validator = new Validator();
     expect(validator.validateAge(-1)).toBe(false);
 });
+
+test('validateAge_FloatAge_ReturnsFalse', () => {
+    const validator = new Validator();
+    expect(validator.validateAge(20.5)).toBe(false);
+});
