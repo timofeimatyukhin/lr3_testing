@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Валидатор данных</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+        .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); padding: 40px 36px; max-width: 440px; width: 100%; }
+        h1 { font-size: 1.5rem; font-weight: 700; color: #1a1a2e; margin-bottom: 28px; text-align: center; }
+        .field { margin-bottom: 18px; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; color: #444; margin-bottom: 6px; }
+        input { width: 100%; padding: 10px 14px; border: 1.5px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; outline: none; }
+        input:focus { border-color: #4f46e5; }
+        input.valid { border-color: #22c55e; background: #f0fdf4; }
+        input.invalid { border-color: #ef4444; background: #fef2f2; }
+        .hint { font-size: 0.75rem; margin-top: 4px; color: #6b7280; min-height: 16px; }
+        .hint.error { color: #ef4444; }
+        .hint.success { color: #22c55e; }
+        button { width: 100%; padding: 12px; background: #4f46e5; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 8px; }
+        button:hover { background: #4338ca; }
+        #result { margin-top: 18px; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-align: center; display: none; }
+        #result.success { background: #f0fdf4; color: #16a34a; border: 1.5px solid #22c55e; }
+        #result.error { background: #fef2f2; color: #dc2626; border: 1.5px solid #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Валидатор данных</h1>
+        <div class="field">
+            <label for="name">Имя</label>
+            <input type="text" id="name" placeholder="Иван" />
+            <div class="hint" id="name-hint">Только буквы, минимум 2 символа</div>
+        </div>
+        <div class="field">
+            <label for="email">Email</label>
+            <input type="text" id="email" placeholder="ivan@example.com" />
+            <div class="hint" id="email-hint">Формат: адрес@домен.зона</div>
+        </div>
+        <div class="field">
+            <label for="phone">Телефон</label>
+            <input type="text" id="phone" placeholder="+79001234567" />
+            <div class="hint" id="phone-hint">Формат: +7XXXXXXXXXX</div>
+        </div>
+        <div class="field">
+            <label for="age">Возраст</label>
+            <input type="number" id="age" placeholder="25" min="0" max="120" />
+            <div class="hint" id="age-hint">Целое число от 0 до 120</div>
+        </div>
+        <button onclick="handleValidate()">Проверить</button>
+        <div id="result"></div>
+    </div>
+    <script src="src/validator.js"></script>
+    <script>
+        const validator = new Validator();
+        const fieldMeta = {
+            name:  { errorMsg: 'Только буквы (латиница или кириллица), минимум 2 символа' },
+            email: { errorMsg: 'Введите корректный email' },
+            phone: { errorMsg: 'Формат: +7 и 11 цифр' },
+            age:   { errorMsg: 'Целое число от 0 до 120' }
+        };
+        function handleValidate() {
+            const name  = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const age   = Number(document.getElementById('age').value);
+            const errors = validator.getFieldErrors(name, email, phone, age);
+            ['name', 'email', 'phone', 'age'].forEach(field => {
+                const input = document.getElementById(field);
+                const hint = document.getElementById(field + '-hint');
+                const isValid = !errors.includes(field);
+                input.className = isValid ? 'valid' : 'invalid';
+                hint.className = 'hint ' + (isValid ? 'success' : 'error');
+                hint.textContent = isValid ? 'Верно' : fieldMeta[field].errorMsg;
+            });
+            const result = document.getElementById('result');
+            result.style.display = 'block';
+            result.className = errors.length === 0 ? 'success' : 'error';
+            result.textContent = errors.length === 0 ? 'Все данные корректны!' : 'Исправьте ошибки в выделенных полях.';
+        }
+    </script>
+</body>
+</html>

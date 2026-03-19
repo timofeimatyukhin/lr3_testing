@@ -53,13 +53,23 @@ class Validator {
         return age >= 0 && age <= 120;
     }
 
+    /**
+     * Возвращает массив имён полей, не прошедших валидацию.
+     * Пустой массив — все поля корректны.
+     * @param {string} name
+     * @param {string} email
+     * @param {string} phone
+     * @param {number} age
+     * @returns {string[]}
+     */
     getFieldErrors(name, email, phone, age) {
-        const errors = [];
-        if (!this.validateName(name)) errors.push('name');
-        if (!this.validateEmail(email)) errors.push('email');
-        if (!this.validatePhone(phone)) errors.push('phone');
-        if (!this.validateAge(age)) errors.push('age');
-        return errors;
+        const checks = [
+            { field: 'name',  valid: this.validateName(name) },
+            { field: 'email', valid: this.validateEmail(email) },
+            { field: 'phone', valid: this.validatePhone(phone) },
+            { field: 'age',   valid: this.validateAge(age) }
+        ];
+        return checks.filter(c => !c.valid).map(c => c.field);
     }
 
     /**
