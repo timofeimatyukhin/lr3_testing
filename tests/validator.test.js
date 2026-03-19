@@ -64,3 +64,8 @@ test('validateAge_FloatAge_ReturnsFalse', () => {
     const validator = new Validator();
     expect(validator.validateAge(20.5)).toBe(false);
 });
+
+test('validateAge_AboveMax_ReturnsFalse', () => {
+    const validator = new Validator();
+    expect(validator.validateAge(121)).toBe(false);
+});
