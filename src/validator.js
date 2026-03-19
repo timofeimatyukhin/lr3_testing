@@ -43,13 +43,13 @@ class Validator {
 
     /**
      * Проверяет возраст пользователя.
-     * //todo реализовать проверку целочисленности и верхней границы
+     * Принимает только целые числа. Дробные значения отклоняются.
+     * //todo реализовать проверку верхней границы (0-120)
      * @param {number} age
      * @returns {boolean}
      */
     validateAge(age) {
-        const isNumber = typeof age === 'number';
-        if (!isNumber || !Number.isInteger(age)) return false;
+        if (typeof age !== 'number' || !Number.isInteger(age)) return false;
         return age >= 0;
     }
 }
