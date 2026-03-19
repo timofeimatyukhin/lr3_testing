@@ -50,7 +50,7 @@ class Validator {
      */
     validateAge(age) {
         if (typeof age !== 'number' || !Number.isInteger(age)) return false;
-        return age >= 0;
+        return age >= 0 && age <= 120;
     }
 }
 
