@@ -53,6 +53,16 @@ class Validator {
         return age >= 0 && age <= 120;
     }
 
+    /**
+     * Общая проверка всех полей формы.
+     * Возвращает false при первом невалидном поле — порядок: name → email → phone → age.
+     * //todo добавить возврат детализированных ошибок по каждому полю
+     * @param {string} name
+     * @param {string} email
+     * @param {string} phone
+     * @param {number} age
+     * @returns {boolean}
+     */
     validateAll(name, email, phone, age) {
         return this.validateName(name) &&
                this.validateEmail(email) &&
