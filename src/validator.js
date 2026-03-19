@@ -52,6 +52,13 @@ class Validator {
         if (typeof age !== 'number' || !Number.isInteger(age)) return false;
         return age >= 0 && age <= 120;
     }
+
+    validateAll(name, email, phone, age) {
+        return this.validateName(name) &&
+               this.validateEmail(email) &&
+               this.validatePhone(phone) &&
+               this.validateAge(age);
+    }
 }
 
 if (typeof module !== 'undefined') module.exports = Validator;
