@@ -69,3 +69,8 @@ test('validateAge_AboveMax_ReturnsFalse', () => {
     const validator = new Validator();
     expect(validator.validateAge(121)).toBe(false);
 });
+
+test('validateAll_AllValidFields_ReturnsTrue', () => {
+    const validator = new Validator();
+    expect(validator.validateAll('Alice', 'alice@example.com', '+79001234567', 25)).toBe(true);
+});
