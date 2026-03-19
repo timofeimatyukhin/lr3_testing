@@ -49,7 +49,8 @@ class Validator {
      */
     validateAge(age) {
         const isNumber = typeof age === 'number';
-        return isNumber && age >= 0;
+        if (!isNumber || !Number.isInteger(age)) return false;
+        return age >= 0;
     }
 }
 
