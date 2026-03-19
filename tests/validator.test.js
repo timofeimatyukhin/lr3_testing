@@ -74,3 +74,8 @@ test('validateAll_AllValidFields_ReturnsTrue', () => {
     const validator = new Validator();
     expect(validator.validateAll('Alice', 'alice@example.com', '+79001234567', 25)).toBe(true);
 });
+
+test('getFieldErrors_InvalidName_ReturnsNameInArray', () => {
+    const validator = new Validator();
+    expect(validator.getFieldErrors('A', 'alice@example.com', '+79001234567', 25)).toContain('name');
+});
