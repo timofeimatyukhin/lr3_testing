@@ -53,6 +53,15 @@ class Validator {
         return age >= 0 && age <= 120;
     }
 
+    getFieldErrors(name, email, phone, age) {
+        const errors = [];
+        if (!this.validateName(name)) errors.push('name');
+        if (!this.validateEmail(email)) errors.push('email');
+        if (!this.validatePhone(phone)) errors.push('phone');
+        if (!this.validateAge(age)) errors.push('age');
+        return errors;
+    }
+
     /**
      * Общая проверка всех полей формы.
      * Возвращает false при первом невалидном поле — порядок: name → email → phone → age.
